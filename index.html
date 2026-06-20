@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulacro Examen – Estilos de Aprendizaje y Métodos de Enseñanza</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: url('fnd.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+            padding: 30px 35px;
+            transition: all 0.2s;
+        }
+        h1 {
+            font-size: 26px;
+            color: #0d47a1;
+            border-bottom: 3px solid #0d47a1;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        h1 small {
+            font-size: 16px;
+            font-weight: 400;
+            color: #546e7a;
+        }
+        .progress-bar {
+            background: #e3e9f2;
+            border-radius: 40px;
+            height: 8px;
+            width: 100%;
+            margin: 10px 0 20px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #0d47a1;
+            width: 0%;
+            transition: width 0.25s ease;
+        }
+        .stats {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 14px;
+            background: #f8faff;
+            padding: 12px 18px;
+            border-radius: 40px;
+            margin-bottom: 20px;
+            border: 1px solid #dde3ea;
+        }
+        .stats span {
+            font-weight: 600;
+        }
+        .stats .aciertos { color: #1b5e20; }
+        .stats .fallos { color: #b71c1c; }
+        .stats .porcentaje { color: #0d47a1; }
+        .question-header {
+            font-size: 14px;
+            color: #37474f;
+            background: #eef2f7;
+            padding: 8px 16px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+        .question-text {
+            font-size: 20px;
+            line-height: 1.5;
+            font-weight: 500;
+            color: #0d1b2a;
+            margin-bottom: 24px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .option {
+            background: #f9fbfd;
+            border: 2px solid #dde3ea;
+            border-radius: 16px;
+            padding: 14px 20px;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .option:hover {
+            background: #eef3fc;
+            border-color: #90a4ae;
+        }
+        .option.selected {
+            border-color: #0d47a1;
+            background: #e3ecf9;
+            box-shadow: 0 0 0 2px rgba(13, 71, 161, 0.2);
+        }
+        .option.correct {
+            border-color: #1b5e20;
+            background: #e8f5e9;
+        }
+        .option.wrong {
+            border-color: #b71c1c;
+            background: #ffebee;
+        }
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        .option .letter {
+            font-weight: 700;
+            color: #0d47a1;
+            background: #dbe4f0;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+        }
+        .option.selected .letter {
+            background: #0d47a1;
+            color: white;
+        }
+        .feedback {
+            padding: 16px 20px;
+            border-radius: 16px;
+            margin: 16px 0 20px 0;
+            font-weight: 500;
+            display: none;
+        }
+        .feedback.acierto {
+            display: block;
+            background: #e8f5e9;
+            border-left: 6px solid #1b5e20;
+            color: #1b5e20;
+        }
+        .feedback.fallo {
+            display: block;
+            background: #ffebee;
+            border-left: 6px solid #b71c1c;
+            color: #b71c1c;
+        }
+        .feedback .correct-answer {
+            font-weight: 400;
+            margin-top: 6px;
+            color: #1b5e20;
+        }
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+        .btn {
+            background: white;
+            border: 2px solid #dde3ea;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary {
+            background: #0d47a1;
+            border-color: #0d47a1;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #0a3b86;
+            transform: scale(1.02);
+        }
+        .btn-primary:disabled {
+            background: #90a4ae;
+            border-color: #90a4ae;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .btn-outline {
+            background: transparent;
+            border-color: #90a4ae;
+        }
+        .btn-outline:hover {
+            background: #eef2f7;
+        }
+        .btn-success {
+            background: #1b5e20;
+            border-color: #1b5e20;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #144d18;
+        }
+        .btn-danger {
+            background: #b71c1c;
+            border-color: #b71c1c;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #8f1414;
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .result-summary {
+            display: none;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        .result-summary h2 {
+            font-size: 28px;
+            color: #0d47a1;
+            margin-bottom: 16px;
+        }
+        .result-summary .big-number {
+            font-size: 56px;
+            font-weight: 700;
+        }
+        .result-summary .big-number.aciertos {
+            color: #1b5e20;
+        }
+        .result-summary .big-number.fallos {
+            color: #b71c1c;
+        }
+        .result-summary .detail {
+            font-size: 18px;
+            color: #37474f;
+            margin: 8px 0;
+        }
+        .copyright {
+            text-align: center;
+            font-size: 13px;
+            color: #eef2f4;
+            margin-top: 30px;
+            border-top: 1px solid #dde3ea;
+            padding-top: 16px;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 20px; }
+            h1 { font-size: 20px; }
+            .question-text { font-size: 17px; }
+            .option { font-size: 14px; padding: 12px 16px; }
+            .nav-buttons { flex-direction: column; align-items: stretch; }
+            .btn { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="container" id="app">
+    <h1>
+        📚 FQN estilos y mótodos de aprendizaje
+        <small>200 preguntas</small>
+    </h1>
+
+    <div class="stats">
+        <span>📌 <span id="currentIndexDisplay">1</span>/<span id="totalPreguntas">200</span></span>
+        <span>✅ Aciertos: <span class="aciertos" id="aciertosCount">0</span></span>
+        <span>❌ Fallos: <span class="fallos" id="fallosCount">0</span></span>
+        <span>🎯 % acierto: <span class="porcentaje" id="porcentajeAcierto">0%</span></span>
+    </div>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Área de pregunta -->
+    <div id="questionArea">
+        <div class="question-header" id="questionCap">Capítulo</div>
+        <div class="question-text" id="questionText">Pregunta</div>
+        <div class="options" id="optionsContainer"></div>
+        <div class="feedback" id="feedback"></div>
+    </div>
+
+    <!-- Área de resultados finales -->
+    <div class="result-summary" id="resultSummary">
+        <h2>🎉 ¡Examen finalizado!</h2>
+        <div class="detail">Total preguntas: <strong>200</strong></div>
+        <div class="detail">✅ Aciertos: <span class="big-number aciertos" id="finalAciertos">0</span></div>
+        <div class="detail">❌ Fallos: <span class="big-number fallos" id="finalFallos">0</span></div>
+        <div class="detail">📊 Porcentaje de acierto: <strong id="finalPorcentaje">0%</strong></div>
+        <button class="btn btn-primary" style="margin-top: 20px;" onclick="reiniciarExamen()">🔄 Repetir examen</button>
+    </div>
+
+    <!-- Navegación -->
+    <div class="nav-buttons" id="navButtons">
+        <div>
+            <button class="btn btn-outline" id="prevBtn" onclick="cambiarPregunta(-1)">◀ Anterior</button>
+            <button class="btn btn-outline" id="nextBtn" onclick="cambiarPregunta(1)">Siguiente ▶</button>
+        </div>
+        <div>
+            <button class="btn btn-success" id="checkBtn" onclick="comprobarRespuesta()">✔ Comprobar</button>
+            <button class="btn btn-danger" onclick="reiniciarExamen()">🔄 Reiniciar</button>
+        </div>
+    </div>
+
+    <div class="copyright">
+        Banco de preguntas basado en "Estilos de Aprendizaje y Métodos de Enseñanza" · José Manuel Sáez López · UNED Editorial
+    </div>
+</div>
+
+<script>
+    // ============ PREGUNTAS (extraídas del array original) ============
+    const preguntas = [
+        {"num":1,"cap":"Cap. 1 — Concepto de Aprendizaje","pregunta":"¿Cómo se define el aprendizaje según el texto?","opciones":["A) Un momento puntual en la práctica pedagógica sin ningún cambio conductual","B) Un cambio de comportamiento relativamente permanente que se produce como resultado de la experiencia o la práctica","C) Un proceso genético que no depende de la experiencia","D) La transmisión de información de profesor a alumno sin cambio conductual"],"respuesta":"B"},
+        {"num":2,"cap":"Cap. 1 — Concepto de Aprendizaje","pregunta":"Según el texto, Einstein decía que el aprendizaje es experiencia. ¿Qué es el resto?","opciones":["A) Conocimiento","B) Práctica","C) Información","D) Emoción"],"respuesta":"C"},
+        {"num":3,"cap":"Cap. 1 — Condiciones del Aprendizaje","pregunta":"¿Cuáles son las cuatro condiciones para el aprendizaje que propone Biggs (2005)?","opciones":["A) Conductismo, cognitivismo, constructivismo y humanismo","B) Base de conocimientos bien estructurada, contexto motivacional adecuado, actividad del estudiante e interacción con otros","C) Motivación, retroalimentación, práctica y seguridad","D) Memoria, atención, percepción e inteligencia"],"respuesta":"B"},
+        {"num":4,"cap":"Cap. 1 — Condiciones del Aprendizaje","pregunta":"¿Qué condición señala que el alumno no participaría libremente a menos que se sintiera seguro?","opciones":["A) Motivación","B) Práctica","C) Seguridad psicológica","D) Retroalimentación"],"respuesta":"C"},
+        {"num":5,"cap":"Cap. 1 — Condiciones del Aprendizaje","pregunta":"La retroalimentación en el aprendizaje se define como:","opciones":["A) La repetición mecánica del material","B) La información de evaluación sobre el acto de aprendizaje","C) La motivación extrínseca del alumno","D) La práctica de habilidades motoras"],"respuesta":"B"},
+        {"num":6,"cap":"Cap. 1 — Condiciones del Aprendizaje","pregunta":"¿Qué condición indica que los procesos y estructuras se perciben en una nueva relación, un nuevo patrón?","opciones":["A) Retroalimentación","B) Práctica","C) Pertenencia y configuración","D) Motivación"],"respuesta":"C"},
+        {"num":7,"cap":"Cap. 1 — Condiciones del Aprendizaje","pregunta":"¿Cuántas condiciones para un buen aprendizaje detalla el texto (motivación, seguridad, experimentación, retroalimentación, práctica, pertenencia, integración)?","opciones":["A) Cinco","B) Seis","C) Siete","D) Ocho"],"respuesta":"C"},
+        {"num":8,"cap":"Cap. 1 — Teorías del Aprendizaje","pregunta":"¿Cuáles son las tres categorías principales de las teorías del aprendizaje?","opciones":["A) Imprinting, observacional y enculturación","B) Conductismo, cognitivismo y constructivismo","C) Activo, reflexivo y pragmático","D) Lineal, ramificado y multimedia"],"respuesta":"B"},
+        {"num":9,"cap":"Cap. 1 — Teorías del Aprendizaje","pregunta":"¿Cómo interpreta el conductismo el aprendizaje?","opciones":["A) Como una construcción activa de nuevas ideas","B) En términos de conexiones o asociación entre estímulo y respuesta","C) Como un proceso de observación e imitación","D) Como la adquisición de esquemas cognitivos"],"respuesta":"B"},
+        {"num":10,"cap":"Cap. 1 — Teorías del Aprendizaje","pregunta":"La teoría del Aprendizaje por Ensayo y Error fue propuesta por:","opciones":["A) Pavlov","B) Skinner","C) Thorndike","D) Bandura"],"respuesta":"C"},
+        {"num":11,"cap":"Cap. 1 — Teorías del Aprendizaje","pregunta":"Las tres leyes del aprendizaje propuestas por Thorndike son:","opciones":["A) Ley de percepción, ley de comprensión y ley de síntesis","B) Ley de preparación, ley del ejercicio y ley de efecto","C) Ley de motivación, ley de práctica y ley de transferencia","D) Ley de estímulo, ley de respuesta y ley de condicionamiento"],"respuesta":"B"},
+        {"num":12,"cap":"Cap. 1 — Teorías del Aprendizaje","pregunta":"¿Quién demostró el condicionamiento clásico mediante experimentos con perros y campanas?","opciones":["A) Skinner","B) Bandura","C) Kohler","D) Pavlov"],"respuesta":"D"},
+        {"num":13,"cap":"Cap. 1 — Teorías del Aprendizaje","pregunta":"En el condicionamiento clásico, ¿qué es la 'generalización de estímulo'?","opciones":["A) Responder a un estímulo específico e inhibir respuestas a todos los demás","B) Responder de manera generalizada a estímulos que se parecen al estímulo condicionado","C) La extinción de la respuesta condicionada","D) La recuperación espontánea de la respuesta"],"respuesta":"B"},
+        {"num":14,"cap":"Cap. 1 — Teorías del Aprendizaje","pregunta":"¿Qué fenómeno ocurre cuando el sujeto aprende a inhibir respuestas condicionadas?","opciones":["A) Recuperación espontánea","B) Generalización","C) Extinción","D) Discriminación"],"respuesta":"C"},
+        {"num":15,"cap":"Cap. 1 — Teorías del Aprendizaje","pregunta":"El condicionamiento operante fue propuesto por:","opciones":["A) Pavlov","B) Thorndike","C) Skinner","D) Bandura"],"respuesta":"C"},
+        {"num":16,"cap":"Cap. 1 — Teorías del Aprendizaje","pregunta":"En el condicionamiento operante, ¿qué tipos de comportamientos es probable que se repitan?","opciones":["A) Los que son castigados","B) Los que son reforzados","C) Los que son ignorados","D) Los que son espontáneos"],"respuesta":"B"},
+        {"num":17,"cap":"Cap. 1 — Teorías del Aprendizaje","pregunta":"La instrucción asistida por ordenador (Computer-Assisted Instruction) parte de los principios del:","opciones":["A) Constructivismo","B) Aprendizaje perspicaz","C) Condicionamiento operante","D) Aprendizaje social"],"respuesta":"C"},
+        {"num":18,"cap":"Cap. 1 — Teorías del Aprendizaje","pregunta":"El Aprendizaje Perspicaz (Insightful Learning) fue desarrollado por:","opciones":["A) Skinner","B) Kohler (psicólogo Gestalt)","C) Bandura","D) Piaget"],"respuesta":"B"},
+        {"num":19,"cap":"Cap. 1 — Teorías del Aprendizaje","pregunta":"¿Qué enfatiza la Teoría Social de Aprendizaje de Bandura?","opciones":["A) El condicionamiento por estímulo-respuesta","B) La construcción individual de conocimiento","C) El poder del aprendizaje observacional: aprendemos observando e imitando a modelos","D) La jerarquía de necesidades humanas"],"respuesta":"C"},
+        {"num":20,"cap":"Cap. 1 — Tipos de Aprendizaje","pregunta":"¿Qué es el aprendizaje por 'impronta' (imprinting)?","opciones":["A) Aprendizaje que ocurre en una edad o etapa particular, independiente de las consecuencias","B) Aprendizaje basado en la imitación de modelos","C) Aprendizaje mediante el uso de medios tecnológicos","D) Aprendizaje memorístico basado en la repetición"],"respuesta":"A"},
+        {"num":21,"cap":"Cap. 1 — Tipos de Aprendizaje","pregunta":"¿Qué es la enculturación?","opciones":["A) Aprendizaje memorístico de contenidos escolares","B) El proceso por el cual una persona aprende los requerimientos de su cultura nativa y adquiere valores y comportamientos apropiados","C) El aprendizaje mediante estímulos auditivos y visuales","D) Aprendizaje electrónico basado en internet"],"respuesta":"B"},
+        {"num":22,"cap":"Cap. 1 — Tipos de Aprendizaje","pregunta":"El aprendizaje episódico se produce como resultado de:","opciones":["A) La memorización de contenidos por repetición","B) Un evento o acontecimiento específico que cambia el comportamiento","C) La interacción en tiempo real entre dos personas","D) El uso de tecnologías digitales"],"respuesta":"B"},
+        {"num":23,"cap":"Cap. 1 — Tipos de Aprendizaje","pregunta":"¿Qué es el e-learning?","opciones":["A) Aprendizaje basado exclusivamente en libros de texto","B) Un término general para el aprendizaje en red basado en Internet","C) Aprendizaje memorístico por repetición","D) Aprendizaje que ocurre únicamente en aulas presenciales"],"respuesta":"B"},
+        {"num":24,"cap":"Cap. 1 — Tipos de Aprendizaje","pregunta":"¿Cuál es la diferencia principal entre e-learning y Aprendizaje Mejorado por Tecnología (TEL)?","opciones":["A) El TEL solo se usa en universidades mientras el e-learning es para todos","B) El TEL se enfoca en el soporte tecnológico de cualquier enfoque pedagógico; el e-learning es más específico en red","C) No hay diferencia entre ambos conceptos","D) El e-learning solo usa videos y el TEL usa solo texto"],"respuesta":"B"},
+        {"num":25,"cap":"Cap. 1 — Tipos de Aprendizaje","pregunta":"El aprendizaje por rutina o memorístico (rote learning) se basa en:","opciones":["A) La comprensión profunda de los conceptos aprendidos","B) La memorización del material para recordarlo tal como fue leído u oído, sin necesidad de comprensión","C) La construcción activa de nuevos conocimientos","D) La observación e imitación de modelos"],"respuesta":"B"},
+        {"num":26,"cap":"Cap. 1 — Tipos de Aprendizaje","pregunta":"¿En qué se diferencia el aprendizaje significativo del aprendizaje memorístico?","opciones":["A) No hay diferencia, ambos se basan en la repetición","B) El significativo implica relacionar el conocimiento aprendido con otros conocimientos y comprensión integral del contexto","C) El memorístico es siempre más efectivo","D) El significativo solo ocurre en entornos informales"],"respuesta":"B"},
+        {"num":27,"cap":"Cap. 1 — Tipos de Aprendizaje","pregunta":"¿Qué es el aprendizaje tangencial?","opciones":["A) Aprendizaje que ocurre en una relación formal de profesor-alumno","B) El proceso por el cual las personas se autoeducan cuando un tema se interactúa en un contexto que ya disfrutan","C) Aprendizaje multimedia usando estímulos auditivos y visuales","D) Aprendizaje síncrono en tiempo real"],"respuesta":"B"},
+        {"num":28,"cap":"Cap. 1 — Tipos de Aprendizaje","pregunta":"¿Qué caracteriza al aprendizaje activo?","opciones":["A) El docente controla completamente el proceso de aprendizaje","B) La persona toma el control de su experiencia de aprendizaje y reconoce lo que entiende y lo que no","C) La memorización de hechos por repetición","D) La adquisición pasiva de información"],"respuesta":"B"},
+        {"num":29,"cap":"Cap. 1 — Tipos de Aprendizaje","pregunta":"El aprendizaje síncrono tiene lugar cuando:","opciones":["A) El alumno trabaja de forma independiente a su propio ritmo","B) Dos o más personas se comunican en tiempo real","C) La enseñanza se conserva para que el alumno participe cuando lo desee","D) Se utilizan foros y grabaciones de audio y vídeo"],"respuesta":"B"},
+        {"num":30,"cap":"Cap. 1 — Tipos de Aprendizaje","pregunta":"¿Cuál es la ventaja del aprendizaje asíncrono?","opciones":["A) Requiere presencia simultánea de todos los participantes","B) Es más flexible; el alumno participa cuando es más conveniente para él","C) Solo puede usarse para contenidos simples","D) Elimina la posibilidad de interacción entre alumnos"],"respuesta":"B"},
+        {"num":31,"cap":"Cap. 1 — Taxonomía de Bloom","pregunta":"¿En cuántos dominios dividió Bloom el aprendizaje?","opciones":["A) Dos","B) Tres","C) Cuatro","D) Cinco"],"respuesta":"B"},
+        {"num":32,"cap":"Cap. 1 — Taxonomía de Bloom","pregunta":"¿Cuáles son los tres dominios del aprendizaje según Bloom?","opciones":["A) Conductista, cognitivo y constructivista","B) Cognitivo, afectivo y psicomotor","C) Memorístico, significativo y activo","D) Lingüístico, matemático y musical"],"respuesta":"B"},
+        {"num":33,"cap":"Cap. 1 — Taxonomía de Bloom","pregunta":"¿Qué incluye el dominio cognitivo según Bloom?","opciones":["A) El movimiento físico, coordinación y uso de áreas de habilidad motora","B) Sentimientos, valores, aprecio, entusiasmos, motivaciones y actitudes","C) El conocimiento de contenido y el desarrollo de habilidades intelectuales","D) El aprendizaje observacional mediante imitación"],"respuesta":"C"},
+        {"num":34,"cap":"Cap. 1 — Taxonomía de Bloom","pregunta":"En el dominio cognitivo de Bloom, ¿cuál es el nivel de 'síntesis'?","opciones":["A) Recordar la información apropiada previamente aprendida","B) Comprender el significado de los materiales informativos","C) Aplicar de forma creativa o divergente conocimientos previos para producir un todo nuevo u original","D) Juzgar el valor del material basado en valores personales"],"respuesta":"C"},
+        {"num":35,"cap":"Cap. 1 — Taxonomía de Bloom","pregunta":"El dominio afectivo incluye:","opciones":["A) Movimiento físico y coordinación motora","B) Conocimiento de hechos y conceptos específicos","C) Sentimientos, valores, aprecio, entusiasmos, motivaciones y actitudes","D) Habilidades de resolución de problemas"],"respuesta":"C"},
+        {"num":36,"cap":"Cap. 1 — Taxonomía de Bloom","pregunta":"El dominio psicomotor se mide en términos de:","opciones":["A) Comprensión, análisis y síntesis","B) Velocidad, precisión, distancia, procedimientos o técnicas en ejecución","C) Actitudes, valores y motivaciones","D) Recordar, comprender y aplicar información"],"respuesta":"B"},
+        {"num":37,"cap":"Cap. 1 — Objetivos de Aprendizaje","pregunta":"¿Qué significa el acrónimo S-K-A para enmarcar objetivos de aprendizaje?","opciones":["A) Síntesis, Conocimiento, Análisis","B) Skills (habilidades), Knowledge (conocimiento), Attitudes (actitudes)","C) Secuencial, Kinestésico, Auditivo","D) Síncrono, Kinestésico, Aprendizaje"],"respuesta":"B"},
+        {"num":38,"cap":"Cap. 1 — Objetivos de Aprendizaje","pregunta":"¿Cuántos objetivos de aprendizaje como máximo recomienda la buena práctica?","opciones":["A) 3","B) 4","C) 6","D) 10"],"respuesta":"C"},
+        {"num":39,"cap":"Cap. 1 — Objetivos de Aprendizaje","pregunta":"Los objetivos de aprendizaje deben ir acompañados de:","opciones":["A) Teorías filosóficas abstractas","B) Resultados medibles que describen cómo los estudiantes demostrarán que han alcanzado los objetivos","C) Solo contenidos cognitivos de nivel inferior","D) Premios y castigos para motivar el logro"],"respuesta":"B"},
+        {"num":40,"cap":"Cap. 1 — Estrategias de Aprendizaje","pregunta":"¿Cómo definen Nisbet y Shucksmith (1986) las Estrategias de Aprendizaje?","opciones":["A) Métodos de evaluación que miden el rendimiento académico","B) Secuencias integradas de procedimientos o actividades elegidas para facilitar la adquisición, almacenamiento y/o utilización de información","C) Tipos de actividades memorísticas para consolidar contenidos","D) Técnicas de condicionamiento operante para modificar la conducta"],"respuesta":"B"},
+        {"num":41,"cap":"Cap. 1 — Estrategias de Aprendizaje","pregunta":"¿Cuál de las siguientes NO es una característica de las estrategias de aprendizaje según Díaz Barriga y Hernández Rojas?","opciones":["A) Son procedimientos flexibles","B) Su aplicación es intencionada, consciente y controlada","C) Son aplicadas de manera rígida e invariable en todos los contextos","D) Su empleo implica que el aprendiz tome decisiones inteligentemente"],"respuesta":"C"},
+        {"num":42,"cap":"Cap. 1 — Estilos de Aprendizaje (Kolb)","pregunta":"¿Cómo define Keefe (1988) los estilos de aprendizaje?","opciones":["A) Métodos de evaluación del rendimiento académico","B) Rasgos cognitivos, afectivos y fisiológicos que sirven como indicadores relativamente estables de cómo los alumnos perciben interacciones y responden a sus ambientes","C) Técnicas de enseñanza centradas en el docente","D) Tipos de motivación interna de los estudiantes"],"respuesta":"B"},
+        {"num":43,"cap":"Cap. 1 — Estilos de Aprendizaje (Kolb)","pregunta":"Según Kolb, ¿cuántas capacidades se ponen en juego al aprender?","opciones":["A) Dos","B) Tres","C) Cuatro","D) Cinco"],"respuesta":"C"},
+        {"num":44,"cap":"Cap. 1 — Estilos de Aprendizaje (Kolb)","pregunta":"¿Qué es la Capacidad de Experiencia Concreta (EC) según Kolb?","opciones":["A) Ser capaz de crear nuevos conceptos e integrar observaciones en teorías lógicas","B) Ser capaz de involucrarse por completo, abiertamente y sin prejuicios en experiencias nuevas","C) Ser capaz de emplear teorías para tomar decisiones y solucionar problemas","D) Ser capaz de reflexionar sobre experiencias desde múltiples perspectivas"],"respuesta":"B"},
+        {"num":45,"cap":"Cap. 1 — Estilos de Aprendizaje (Kolb)","pregunta":"¿Qué es la Capacidad de Observación Reflexiva (OR)?","opciones":["A) Ser capaz de involucrarse en experiencias nuevas sin prejuicios","B) Ser capaz de crear nuevos conceptos e integrar observaciones en teorías","C) Ser capaz de reflexionar sobre experiencias y observarlas desde múltiples perspectivas","D) Ser capaz de emplear teorías para tomar decisiones"],"respuesta":"C"},
+        {"num":46,"cap":"Cap. 1 — Estilos de Aprendizaje (Kolb)","pregunta":"¿Qué es la Capacidad de Conceptualización Abstracta (CA)?","opciones":["A) Involucrarse en experiencias concretas","B) Reflexionar sobre experiencias desde múltiples perspectivas","C) Crear nuevos conceptos e integrar observaciones en teorías lógicamente sólidas","D) Emplear teorías para tomar decisiones y solucionar problemas"],"respuesta":"C"},
+        {"num":47,"cap":"Cap. 1 — Estilos de Aprendizaje (Kolb)","pregunta":"¿Cuáles son los cuatro estilos de aprendizaje del modelo de Kolb?","opciones":["A) Activo, reflexivo, teórico y pragmático","B) Divergentes, asimiladores, convergentes y acomodadores","C) Visual, auditivo, kinestésico y lógico","D) Secuencial, global, sensorial e intuitivo"],"respuesta":"B"},
+        {"num":48,"cap":"Cap. 1 — Estilos de Aprendizaje (Kolb)","pregunta":"¿Cómo se caracterizan los estudiantes convergentes según Kolb?","opciones":["A) Pensamiento concreto y procesamiento reflexivo; confían en su intuición","B) Pensamiento abstracto y procesamiento activo; buenos en la aplicación práctica de ideas y técnicos","C) Pensamiento abstracto y procesamiento reflexivo; buen razonamiento inductivo","D) Pensamiento concreto y procesamiento activo; les gusta asumir riesgos"],"respuesta":"B"},
+        {"num":49,"cap":"Cap. 1 — Estilos de Aprendizaje (Kolb)","pregunta":"¿Qué caracteriza a los estudiantes asimiladores?","opciones":["A) Combinan pensamiento concreto y procesamiento activo; son arriesgados","B) Combinan pensamiento abstracto y procesamiento reflexivo; destacan por organizar gran cantidad de información de forma concisa y lógica","C) Combinan pensamiento concreto y procesamiento reflexivo; son emotivos","D) Combinan pensamiento abstracto y procesamiento activo; aplican ideas prácticamente"],"respuesta":"B"},
+        {"num":50,"cap":"Cap. 1 — Estilos de Aprendizaje (Kolb)","pregunta":"¿Cuál es el perfil del estilo divergente según Kolb?","opciones":["A) Pensamiento abstracto y activo; buenos para aplicar ideas técnicas","B) Pensamiento abstracto y reflexivo; organizan información de forma lógica","C) Pensamiento concreto y reflexivo; imaginativos, emotivos, interesados por la gente y las artes","D) Pensamiento concreto y activo; les gustan las nuevas experiencias y son arriesgados"],"respuesta":"C"},
+        {"num":51,"cap":"Cap. 1 — Estilos de Aprendizaje (Kolb)","pregunta":"Los acomodadores se caracterizan por:","opciones":["A) Pensamiento abstracto y reflexivo; interesan más las ideas que las personas","B) Pensamiento abstracto y activo; aplican ideas de forma práctica","C) Pensamiento concreto y reflexivo; con habilidad para imaginar","D) Pensamiento concreto y procesamiento activo; les gustan nuevas experiencias y son arriesgados, aprenden por ensayo y error"],"respuesta":"D"},
+        {"num":52,"cap":"Cap. 1 — Estilos de Aprendizaje (Kolb)","pregunta":"¿Cuáles son las cuatro fases del ciclo de aprendizaje según Kolb?","opciones":["A) Observar, analizar, sintetizar y evaluar","B) Teorizar, experimentar, actuar y reflexionar","C) Motivar, practicar, evaluar y retroalimentar","D) Percibir, procesar, recordar y aplicar"],"respuesta":"B"},
+        {"num":53,"cap":"Cap. 1 — Técnicas y Estilos","pregunta":"¿Qué estilo de aprendizaje favorece principalmente la técnica de 'Exposición'?","opciones":["A) Activo (EA)","B) Reflexivo (OR)","C) Pragmático (EC)","D) Teórico (CA)"],"respuesta":"C"},
+        {"num":54,"cap":"Cap. 1 — Técnicas y Estilos","pregunta":"¿Qué estilo de aprendizaje favorece la técnica de 'Lluvia de Ideas'?","opciones":["A) Pragmático (EC)","B) Activo (EA)","C) Teórico (CA)","D) Reflexivo (OR)"],"respuesta":"B"},
+        {"num":55,"cap":"Cap. 1 — Técnicas y Estilos","pregunta":"¿Qué estilos favorece la técnica del 'Método de Proyectos'?","opciones":["A) Solo el estilo activo (EA)","B) Solo el estilo teórico (CA)","C) Activo (EA), reflexivo (OR), teórico (CA) y pragmático (EC)","D) Solo el estilo reflexivo (OR)"],"respuesta":"C"},
+        {"num":56,"cap":"Cap. 1 — Técnicas y Estilos","pregunta":"¿Qué estilos favorece la técnica del 'Foros de Discusión'?","opciones":["A) Solo teórico (CA)","B) Activo (EA) y reflexivo (OR)","C) Solo pragmático (EC)","D) Convergente y asimilador"],"respuesta":"B"},
+        {"num":57,"cap":"Cap. 1 — Estilos según Estudiantes","pregunta":"¿Cuántos tipos de estilos de aprendizaje en función de los estudiantes se clasifican en el texto?","opciones":["A) Tres","B) Cuatro","C) Cinco","D) Seis"],"respuesta":"C"},
+        {"num":58,"cap":"Cap. 1 — Estilos según Estudiantes","pregunta":"¿Cuál es el posible problema de los estudiantes activos?","opciones":["A) Si piensan demasiado, nunca pasan a la acción","B) Si siempre actúan antes de reflexionar, pueden saltar prematuramente a las cosas y meterse en problemas","C) Tienden a trabajar solos y a evitar el trabajo en equipo","D) Prefieren métodos bien establecidos y detestan las sorpresas"],"respuesta":"B"},
+        {"num":59,"cap":"Cap. 1 — Estilos según Estudiantes","pregunta":"¿Cuál es el posible problema de los estudiantes reflexivos?","opciones":["A) Si actúan sin reflexionar, se meten en problemas","B) Si piensan demasiado, nunca pasan a la acción","C) Detestan la repetición y buscan la innovación","D) Suelen cometer errores por exceso de velocidad"],"respuesta":"B"},
+        {"num":60,"cap":"Cap. 1 — Estilos según Estudiantes","pregunta":"Los aprendices sensoriales se caracterizan por:","opciones":["A) Preferir descubrir posibilidades y relaciones; les gusta la innovación","B) Aprender hechos, resolver problemas por métodos establecidos, ser pacientes con detalles y prácticos","C) Recordar mejor lo que ven: cuadros, diagramas y demostraciones","D) Tender a aprender en grandes saltos absorbiendo material de forma global"],"respuesta":"B"},
+        {"num":61,"cap":"Cap. 1 — Estilos según Estudiantes","pregunta":"Los aprendices intuitivos tienden a:","opciones":["A) Ser pacientes en los detalles y buenos memorizando hechos","B) Preferir descubrir posibilidades y relaciones, la innovación y son buenos con abstracciones y formulaciones matemáticas","C) Recordar mejor lo que ven: cuadros y diagramas","D) Ganar entendimiento en pasos lineales, siguiendo caminos lógicos"],"respuesta":"B"},
+        {"num":62,"cap":"Cap. 1 — Estilos según Estudiantes","pregunta":"¿Qué prefieren los estudiantes verbales frente a los visuales?","opciones":["A) Cuadros, diagramas, diagramas de flujo, películas y demostraciones","B) Las palabras, la explicación escrita y hablada","C) Grandes saltos de comprensión absorbiendo material casi al azar","D) Pasos lineales lógicos en la búsqueda de soluciones"],"respuesta":"B"},
+        {"num":63,"cap":"Cap. 1 — Estilos según Estudiantes","pregunta":"Los estudiantes globales se caracterizan por:","opciones":["A) Ganar entendimiento en pasos lineales, con cada paso siguiendo lógicamente del anterior","B) Resolver problemas por métodos bien establecidos","C) Tender a aprender en grandes saltos, absorbiendo material casi al azar y de repente entender las conexiones","D) Preferir la explicación escrita y hablada"],"respuesta":"C"},
+        {"num":64,"cap":"Cap. 1 — Inteligencias Múltiples","pregunta":"¿Quién propuso la teoría de las Inteligencias Múltiples y en qué año?","opciones":["A) Kolb, 1970","B) Bloom, 1956","C) Howard Gardner, 1983","D) Bandura, 1977"],"respuesta":"C"},
+        {"num":65,"cap":"Cap. 1 — Inteligencias Múltiples","pregunta":"¿Cuántas inteligencias identificó Howard Gardner?","opciones":["A) Cinco","B) Seis","C) Siete","D) Ocho"],"respuesta":"C"},
+        {"num":66,"cap":"Cap. 1 — Inteligencias Múltiples","pregunta":"¿Cuál es la inteligencia relacionada con el movimiento físico, el deporte y la danza?","opciones":["A) Visual-espacial","B) Musical","C) Interpersonal","D) Corporal-kinestésica"],"respuesta":"D"},
+        {"num":67,"cap":"Cap. 1 — Inteligencias Múltiples","pregunta":"¿Qué es la inteligencia intrapersonal?","opciones":["A) Se activa mediante el encuentro persona a persona y comunicación efectiva","B) Se relaciona con la autorreflexión, la meta-cognición y la conciencia de las realidades espirituales","C) Está relacionada con palabras, lenguaje escrito y hablado","D) Se basa en el reconocimiento de patrones, sonidos y sensibilidad al ritmo"],"respuesta":"B"},
+        {"num":68,"cap":"Cap. 1 — Inteligencias Múltiples","pregunta":"La inteligencia lógico-matemática es también llamada:","opciones":["A) Aprendizaje visual","B) Pensamiento científico","C) Inteligencia naturalista","D) Inteligencia interpersonal"],"respuesta":"B"},
+        {"num":69,"cap":"Cap. 1 — Ciclo de Aprendizaje","pregunta":"¿Cuántas fases tiene el ciclo de aprendizaje propuesto en el texto para abordar la diversidad de estilos?","opciones":["A) Tres","B) Cuatro","C) Cinco","D) Seis"],"respuesta":"C"},
+        {"num":70,"cap":"Cap. 1 — Ciclo de Aprendizaje","pregunta":"¿Cuáles son las cinco fases del ciclo de aprendizaje?","opciones":["A) Observar, analizar, sintetizar, evaluar y aplicar","B) Comprometerse, explorar, explicar, extender y evaluar","C) Motivar, practicar, retroalimentar, corregir y evaluar","D) Teorizar, experimentar, actuar, reflexionar y concluir"],"respuesta":"B"},
+        {"num":71,"cap":"Cap. 1 — Métodos de Enseñanza","pregunta":"¿Cómo se puede clasificar los métodos de enseñanza según la participación del estudiante?","opciones":["A) Solo en activos y pasivos","B) Solo en presenciales y a distancia","C) Para el que escucha, mira y se mueve, habla y escribe, manipula, y toma decisiones","D) Solo en individuales y grupales"],"respuesta":"C"},
+        {"num":72,"cap":"Cap. 1 — Lección Magistral","pregunta":"¿Cómo se describe el método de la conferencia/lección magistral?","opciones":["A) Método centrado en el estudiante con participación activa y bidireccional","B) Método centrado en el profesor que involucra comunicación unidireccional y transmisión de conocimiento a un gran número","C) Método basado en la resolución de problemas reales","D) Método cooperativo en el que los estudiantes se enseñan mutuamente"],"respuesta":"B"},
+        {"num":73,"cap":"Cap. 1 — Lección Magistral","pregunta":"¿Cuándo es más apropiado usar el método de la conferencia/lección magistral?","opciones":["A) Cuando se quiere promover el trabajo en equipo","B) Cuando la audiencia es grande, el tiempo es corto y se presenta un tema","C) Cuando se desea desarrollar habilidades prácticas","D) Cuando los estudiantes son pocos y necesitan atención individual"],"respuesta":"B"},
+        {"num":74,"cap":"Cap. 1 — Lección Magistral","pregunta":"¿Cuál es la principal limitación de la lección magistral?","opciones":["A) Requiere demasiada preparación del docente","B) Es difícil de aplicar con grupos grandes","C) Descuida la reacción de la audiencia; los estudiantes son pasivos con poca interacción","D) No puede usarse para introducir nuevos temas"],"respuesta":"C"},
+        {"num":75,"cap":"Cap. 1 — Método de Demostración","pregunta":"En el método de demostración, ¿qué se complementa con la palabra hablada?","opciones":["A) La memorización de conceptos teóricos","B) La demostración usando una variedad de ayudas que apoyan los sentidos auditivos y visuales","C) La competición entre estudiantes","D) El trabajo individual y silencioso"],"respuesta":"B"},
+        {"num":76,"cap":"Cap. 1 — Método de Demostración","pregunta":"¿Cuál es una ventaja clave del método de demostración?","opciones":["A) No requiere preparación previa del docente","B) Es un excelente método para convencer, demostrar un punto, validar una teoría e impartir una habilidad mecánica","C) Solo es útil para grupos muy pequeños","D) No necesita ayudas audiovisuales"],"respuesta":"B"},
+        {"num":77,"cap":"Cap. 1 — Método de Proyectos","pregunta":"Según Kilpatrick, ¿cómo define un proyecto didáctico?","opciones":["A) Un ejercicio de memorización de contenidos curriculares","B) Una actividad intencional realizada con compromiso y desarrollada colectivamente","C) Un examen individual para medir el aprendizaje","D) Una conferencia sobre temas de interés del docente"],"respuesta":"B"},
+        {"num":78,"cap":"Cap. 1 — Método de Proyectos","pregunta":"¿Para qué se usa el método de proyectos?","opciones":["A) Para memorizar contenidos específicos de manera rápida","B) Para encontrar soluciones a problemas, desarrollar habilidades, integrar teoría con práctica y preparar para la vida profesional","C) Para transmitir gran cantidad de información en poco tiempo","D) Para evaluar el conocimiento mediante pruebas escritas"],"respuesta":"B"},
+        {"num":79,"cap":"Cap. 1 — Método de Proyectos","pregunta":"¿Cuál es un posible inconveniente del método de proyectos?","opciones":["A) No desarrolla la creatividad","B) Es muy fácil y no desafía a los estudiantes","C) Los estudiantes brillantes pueden acaparar más protagonismo; puede desorganizarse por la libertad y flexibilidad","D) No permite el trabajo en equipo"],"respuesta":"C"},
+        {"num":80,"cap":"Cap. 1 — Aprendizaje Programado","pregunta":"¿El aprendizaje programado es una forma de qué teoría?","opciones":["A) Constructivismo","B) Aprendizaje por perspicacia","C) Condicionamiento operante (Skinner)","D) Aprendizaje social de Bandura"],"respuesta":"C"},
+        {"num":81,"cap":"Cap. 1 — Aprendizaje Programado","pregunta":"¿Cuáles son los dos tipos de instrucciones programadas?","opciones":["A) Activo y reflexivo","B) Lineal y programa de ramificación","C) Síncrono y asíncrono","D) Formal e informal"],"respuesta":"B"},
+        {"num":82,"cap":"Cap. 1 — Aprendizaje Programado","pregunta":"¿Cuál es un problema del aprendizaje programado?","opciones":["A) No puede usarse en entornos digitales","B) Los programas son costosos y los problemas polémicos no pueden enseñarse fácilmente; puede causar aburrimiento","C) Solo sirve para grupos de más de 100 personas","D) No permite retroalimentación al estudiante"],"respuesta":"B"},
+        {"num":83,"cap":"Cap. 1 — Aprendizaje Cooperativo","pregunta":"¿Cómo define Lobato (1998) el aprendizaje cooperativo?","opciones":["A) Un método centrado exclusivamente en el docente","B) Un enfoque interactivo de organización del trabajo en el aula según el cual los alumnos aprenden unos de otros y del entorno","C) Un sistema de recompensas individuales para motivar el aprendizaje","D) Un tipo de aprendizaje memorístico en grupos pequeños"],"respuesta":"B"},
+        {"num":84,"cap":"Cap. 1 — Aprendizaje Cooperativo","pregunta":"¿Cuántos estudiantes se recomienda en un grupo de aprendizaje cooperativo?","opciones":["A) De 1 a 2 sujetos","B) De 3 a 8 sujetos","C) De 10 a 20 sujetos","D) Más de 25 sujetos"],"respuesta":"B"},
+        {"num":85,"cap":"Cap. 1 — Aprendizaje Cooperativo","pregunta":"¿Cuáles son los componentes del aprendizaje cooperativo efectivo según Johnson, Johnson y Holubec (1999)?","opciones":["A) Competición, independencia, evaluación individual y desempeño","B) Interdependencia positiva, responsabilidad individual, interacción cara a cara y evaluación/reflexión","C) Memorización, repetición, práctica y examen","D) Lección magistral, demostración, proyecto y caso"],"respuesta":"B"},
+        {"num":86,"cap":"Cap. 1 — Aprendizaje Cooperativo","pregunta":"¿Cuál es la diferencia esencial entre aprendizaje colaborativo y aprendizaje cooperativo?","opciones":["A) En el colaborativo el profesor diseña y controla las interacciones; en el cooperativo los alumnos lo hacen","B) En el cooperativo los alumnos diseñan su estructura de interacciones; en el colaborativo es el profesor quien mantiene el control","C) No hay diferencia entre ambos","D) El cooperativo solo se usa en educación superior"],"respuesta":"B"},
+        {"num":87,"cap":"Cap. 1 — Técnica Jigsaw","pregunta":"¿Quién desarrolló la técnica Jigsaw (puzle)?","opciones":["A) Johnson y Johnson, 1991","B) Kagan, 1994","C) Aronson, 1978","D) Kolb, 1984"],"respuesta":"C"},
+        {"num":88,"cap":"Cap. 1 — Técnica Jigsaw","pregunta":"¿Cuántos miembros recomienda Aronson para los grupos Jigsaw?","opciones":["A) De 1 a 2 miembros","B) De 3 a 6 miembros","C) De 8 a 10 miembros","D) De 10 a 15 miembros"],"respuesta":"B"},
+        {"num":89,"cap":"Cap. 1 — Técnica Jigsaw","pregunta":"En la técnica Jigsaw, ¿en qué consiste la fase de 'Reunión de Expertos' (Practice Pairs)?","opciones":["A) Los estudiantes regresan al grupo original para presentar información","B) El profesor evalúa a los grupos","C) Expertos de cada tema en diferentes grupos se reúnen para compartir aportaciones e ideas","D) Los grupos se forman inicialmente por primera vez"],"respuesta":"C"},
+        {"num":90,"cap":"Cap. 1 — Técnica Jigsaw","pregunta":"¿Qué refuerza el sistema de evaluación del Jigsaw donde la nota de un miembro repercute en todo el grupo?","opciones":["A) La competición individual","B) La interdependencia positiva","C) La memorización de contenidos","D) La evaluación memorística"],"respuesta":"B"},
+        {"num":91,"cap":"Cap. 1 — Técnica Jigsaw","pregunta":"¿Qué distribución de tiempo se recomienda en la técnica Jigsaw para una clase de una hora?","opciones":["A) 10-10-40 minutos","B) 20-20-20 minutos (grupo original, expertos, vuelta al grupo)","C) 30-15-15 minutos","D) 5-50-5 minutos"],"respuesta":"B"},
+        {"num":92,"cap":"Cap. 1 — Aprendizaje Basado en Problemas (ABP)","pregunta":"¿Cómo define Barrows (1986) el ABP?","opciones":["A) Un método centrado en el docente para transmitir información","B) Un método de aprendizaje basado en el principio de usar problemas como punto de partida en la adquisición e integración de nuevos conocimientos","C) Un sistema de evaluación mediante pruebas escritas","D) Un método de memorización de contenidos curriculares"],"respuesta":"B"},
+        {"num":93,"cap":"Cap. 1 — Aprendizaje Basado en Problemas (ABP)","pregunta":"En el ABP, ¿cuál es el rol del profesor?","opciones":["A) Transmisor principal de información","B) Evaluador exclusivo de los resultados","C) Facilitador en lugar de diseminador","D) Diseñador exclusivo del grupo"],"respuesta":"C"},
+        {"num":94,"cap":"Cap. 1 — Aprendizaje Basado en Problemas (ABP)","pregunta":"¿Cuántos pasos tiene el proceso del ABP?","opciones":["A) Cuatro","B) Cinco","C) Seis","D) Siete"],"respuesta":"D"},
+        {"num":95,"cap":"Cap. 1 — Aprendizaje Basado en Problemas (ABP)","pregunta":"¿Cuál es el primer paso del ABP?","opciones":["A) Definir el problema","B) Explicar términos y conceptos desconocidos","C) Formular asignaciones de auto-estudio","D) Informar y evaluar sobre el auto-estudio"],"respuesta":"B"},
+        {"num":96,"cap":"Cap. 1 — Aprendizaje Basado en Problemas (ABP)","pregunta":"¿Cuál es el aspecto más crítico al plantear el problema en el ABP?","opciones":["A) Establecer el tamaño del grupo","B) Generar la pregunta apropiada","C) Determinar la duración de las sesiones","D) Asignar los roles de los estudiantes"],"respuesta":"B"},
+        {"num":97,"cap":"Cap. 1 — Aprendizaje Basado en Problemas (ABP)","pregunta":"¿Cuál es un inconveniente del ABP?","opciones":["A) No favorece el trabajo en equipo","B) Los estudiantes expresan dificultades con el aprendizaje autodirigido al estar acostumbrados a la educación tradicional","C) Solo sirve para matemáticas y ciencias","D) No puede usarse en educación superior"],"respuesta":"B"},
+        {"num":98,"cap":"Cap. 1 — Método de Caso","pregunta":"¿En qué consiste el método de caso?","opciones":["A) Una presentación oral del profesor sobre un tema","B) Un análisis completo de un hecho o problema real para conocerlo, interpretarlo, resolverlo y reflexionar en el proceso","C) Un sistema de memorización de conceptos clave","D) Una técnica de trabajo individual sin debate grupal"],"respuesta":"B"},
+        {"num":99,"cap":"Cap. 1 — Método de Caso","pregunta":"¿Cuántos modelos de método de caso diferencia De Miguel (2006) según sus propósitos?","opciones":["A) Dos","B) Tres","C) Cuatro","D) Cinco"],"respuesta":"B"},
+        {"num":100,"cap":"Cap. 1 — Método de Caso","pregunta":"¿Cuál es la principal ventaja del método de caso?","opciones":["A) No requiere experiencia previa del estudiante","B) Aporta motivación intrínseca, capacita para el análisis profundo, mejora habilidades de comunicación y conecta con la realidad","C) Es más rápido que la lección magistral","D) No necesita preparación especial por parte del docente"],"respuesta":"B"},
+        {"num":101,"cap":"Cap. 1 — Método de Caso","pregunta":"¿Cuál es un inconveniente del método de caso?","opciones":["A) No desarrolla el pensamiento crítico","B) Los estudiantes necesitan conocimientos previos y destrezas analíticas; requieren más tiempo de reflexión","C) Solo funciona en grupos de más de 30 personas","D) No permite debatir en público"],"respuesta":"B"},
+        {"num":102,"cap":"Cap. 1 — Aprendizaje Transversal/Integrado/Intercultural","pregunta":"¿Qué es el aprendizaje transversal?","opciones":["A) Aprendizaje que solo ocurre dentro de una materia específica","B) La búsqueda de temas didácticos que rebasen los límites de las materias tradicionales, adquiriendo conocimiento de varias áreas","C) Un tipo de aprendizaje memorístico","D) Aprendizaje exclusivo de lenguas extranjeras"],"respuesta":"B"},
+        {"num":103,"cap":"Cap. 1 — Aprendizaje Transversal/Integrado/Intercultural","pregunta":"¿Cuáles son los tres rasgos esenciales de participación en los procesos educativos transversales?","opciones":["A) Conductismo, cognitivismo y constructivismo","B) Aprendizaje activo, aprendizaje social y aprendizaje reflexivo","C) Aprendizaje memorístico, significativo y programado","D) Aprendizaje formal, informal y no formal"],"respuesta":"B"},
+        {"num":104,"cap":"Cap. 2 — Organizaciones Educativas","pregunta":"¿Cómo se concibe la escuela según el texto del capítulo 2?","opciones":["A) Como una estructura jerárquica y burocrática rígida","B) Como una microsociedad con cultura propia y clima particular, integrada en múltiples subculturas","C) Como un sistema cerrado sin relación con el entorno","D) Como una empresa orientada exclusivamente a resultados económicos"],"respuesta":"B"},
+        {"num":105,"cap":"Cap. 2 — Tipología de Centros","pregunta":"¿Cuáles son los cuatro tipos de centros educativos según López y Sánchez (2004)?","opciones":["A) Convergentes, divergentes, asimiladores y acomodadores","B) Estancados, paseantes, desencaminados y dinámicos","C) Activos, reflexivos, teóricos y pragmáticos","D) Técnico-prácticos, tecnológico-científicos, acumulativos y generativos"],"respuesta":"B"},
+        {"num":106,"cap":"Cap. 2 — Tipología de Centros","pregunta":"¿Cómo se caracterizan los centros 'estancados'?","opciones":["A) Han logrado armonía entre estabilidad y cambio","B) Son muy tradicionales y se mantienen de los éxitos pasados","C) Tienen percepción de fracaso; cada aula es un compartimento aislado y es difícil emprender cambios","D) Se esfuerzan en demasiados ámbitos sin claridad de objetivos"],"respuesta":"C"},
+        {"num":107,"cap":"Cap. 2 — Tipología de Centros","pregunta":"¿Cómo se caracterizan los centros 'paseantes'?","opciones":["A) Han conseguido la deseable armonía entre estabilidad y cambio","B) Son muy tradicionales, sus profesores gozan de estabilidad y son reticentes a nuevos cambios","C) Se esfuerzan en demasiados ámbitos de cambio sin foco claro","D) Tienen percepción de fracaso y aulas aisladas"],"respuesta":"B"},
+        {"num":108,"cap":"Cap. 2 — Tipología de Centros","pregunta":"¿Qué caracteriza a los centros 'desencaminados'?","opciones":["A) Son exitosos pero demasiado conservadores","B) Se esfuerzan en demasiados ámbitos de cambio, adolecen de falta de claridad en objetivos y necesitan asesoramiento","C) Son los ideales para el aprendizaje organizativo","D) Tienen aulas completamente aisladas entre sí"],"respuesta":"B"},
+        {"num":109,"cap":"Cap. 2 — Tipología de Centros","pregunta":"Los centros 'dinámicos' se caracterizan por:","opciones":["A) Ser muy conservadores y resistentes al cambio","B) Tener muchos proyectos sin claridad de metas","C) Haber conseguido armonía entre estabilidad y cambio, con metas claras, trabajo colaborativo y autoevaluación sistemática","D) Tener aulas aisladas y sentimiento de fracaso"],"respuesta":"C"},
+        {"num":110,"cap":"Cap. 2 — Organizaciones que Aprenden","pregunta":"¿Qué características tienen las organizaciones educativas que aprenden?","opciones":["A) Son rígidas, jerárquicas y resisten el cambio","B) Son capaces de cambiar desde su responsabilidad, responden a demandas cambiantes de la sociedad y se auto-revisan para mejorar","C) Solo aprenden de resultados académicos externos","D) Dependen exclusivamente de directrices gubernamentales"],"respuesta":"B"},
+        {"num":111,"cap":"Cap. 2 — Aprendizaje Organizativo","pregunta":"¿Cuál es la diferencia entre aprendizaje acumulativo y aprendizaje generativo según Senge?","opciones":["A) Son sinónimos sin diferencia significativa","B) El acumulativo ayuda a resolver problemas como siempre; el generativo reconoce fuentes sistémicas de los problemas y genera nuevos modelos mentales","C) El generativo es más rígido y el acumulativo más flexible","D) El acumulativo es propio de los centros dinámicos y el generativo de los estancados"],"respuesta":"B"},
+        {"num":112,"cap":"Cap. 2 — Estilos AO","pregunta":"¿Cuáles son los dos estilos diferenciados de aprendizaje organizativo?","opciones":["A) Acumulativo y generativo","B) Técnico-práctico y tecnológico-científico","C) Formal e informal","D) Conductista y constructivista"],"respuesta":"B"},
+        {"num":113,"cap":"Cap. 2 — Estilos AO","pregunta":"¿Qué produce el Aprendizaje Organizativo (AO) técnico-práctico?","opciones":["A) Saber científico basado en la explicación y transformación de la realidad","B) Saber experiencial basado en la práctica organizativa, con carácter repetitivo y escasamente reflexivo; produce habilidades o hábitos","C) Nuevos modelos mentales compartidos que facilitan la transformación","D) Aprendizaje generativo que supera el mero hacer"],"respuesta":"B"},
+        {"num":114,"cap":"Cap. 2 — Estilos AO","pregunta":"¿Cuál es el objetivo del AO tecnológico-científico?","opciones":["A) Reforzar las rutinas y procedimientos existentes","B) Basarse en la explicación de la realidad de las organizaciones y transformarla buscando alternativas de mejora","C) Limitarse a las prácticas y normativas ya establecidas","D) Producir habilidades y hábitos a través de acciones repetitivas"],"respuesta":"B"},
+        {"num":115,"cap":"Cap. 2 — Indicadores AO","pregunta":"¿Cuál de las siguientes NO es característica de la escuela que aprende?","opciones":["A) Asume la singularidad de cada alumno","B) Promueve el desarrollo profesional de los profesores","C) Excluye la calidad educativa como referente","D) Diagnostica sistemáticamente líneas de mejora"],"respuesta":"C"},
+        {"num":116,"cap":"Cap. 2 — Indicadores AO","pregunta":"¿Qué implica para la escuela que aprende 'asumir aprender de sus errores'?","opciones":["A) Ignorar los errores y continuar como siempre","B) Considerar que lo más negativo del error es permanecer en él; el error es un desafío para mejorar y una oportunidad de retroalimentación","C) Castigar a los responsables de los errores","D) Evitar toda evaluación para no cometer errores"],"respuesta":"B"},
+        {"num":117,"cap":"Cap. 2 — Indicadores AO","pregunta":"¿Cómo concibe la escuela que aprende la calidad educativa?","opciones":["A) Como un punto de llegada fijo y definitivo","B) Como el ideal de perfección que se persigue; una tensión utópica que motiva hacia la mejora permanente","C) Como un objetivo que solo depende de los recursos económicos","D) Como sinónimo de altas calificaciones académicas"],"respuesta":"B"},
+        {"num":118,"cap":"Cap. 2 — Factores AO","pregunta":"¿Cuáles son las cuatro condiciones que Bolívar menciona para fomentar el aprendizaje organizativo en la escuela?","opciones":["A) Conductismo, cognitivismo, constructivismo y humanismo","B) Dos externas (cambios en el entorno y en la política educativa) y dos internas (experiencia anterior de desarrollo e historia y cultura escolar)","C) Técnico-práctico, tecnológico-científico, acumulativo y generativo","D) Estancado, paseante, desencaminado y dinámico"],"respuesta":"B"},
+        {"num":119,"cap":"Cap. 3 — Principios de Enseñanza","pregunta":"¿Cuántos principios generales de la enseñanza menciona el texto?","opciones":["A) Cinco","B) Siete","C) Nueve","D) Once"],"respuesta":"C"},
+        {"num":120,"cap":"Cap. 3 — Principios de Enseñanza","pregunta":"¿En qué consiste el principio 'proceder de lo conocido a lo desconocido'?","opciones":["A) Presentar primero los conceptos más abstractos","B) Afianzar a los alumnos lo que ya saben para que estén listos para aprender el nuevo conocimiento","C) Comenzar con lo más complejo para motivar la curiosidad","D) Separar una cosa en sus elementos antes de analizar el todo"],"respuesta":"B"},
+        {"num":121,"cap":"Cap. 3 — Principios de Enseñanza","pregunta":"¿Cuál es el principio que establece que el todo es más significativo para el niño que las partes?","opciones":["A) Proceder de lo simple a lo complejo","B) Proceder del análisis a la síntesis","C) Proceder del todo a las partes","D) Proceder de lo concreto a lo abstracto"],"respuesta":"C"},
+        {"num":122,"cap":"Cap. 3 — Principios de Enseñanza","pregunta":"El principio 'proceder del particular al general' implica:","opciones":["A) Comenzar con reglas generales antes de estudiar casos específicos","B) Presentar hechos y ejemplos particulares antes de dar reglas y principios generales","C) Comenzar con conceptos abstractos y llegar a los concretos","D) Separar el análisis de la síntesis en etapas distintas"],"respuesta":"B"},
+        {"num":123,"cap":"Cap. 3 — Principios de Enseñanza","pregunta":"¿Qué diferencia hay entre conocimiento empírico y racional según el texto?","opciones":["A) El racional se basa en la observación y el empírico en la abstracción","B) El empírico se basa en la observación y la experiencia de primera mano; el racional implica abstracción y enfoque argumentativo","C) Son sinónimos sin diferencia","D) El empírico se usa solo en ciencias y el racional solo en humanidades"],"respuesta":"B"},
+        {"num":124,"cap":"Cap. 3 — Elementos de Enseñanza","pregunta":"¿Cuántos elementos en la enseñanza menciona el texto?","opciones":["A) 8","B) 10","C) 14","D) 16"],"respuesta":"D"},
+        {"num":125,"cap":"Cap. 3 — Principios Psicológicos","pregunta":"¿Cuántos principios psicológicos de la enseñanza propone el texto?","opciones":["A) 8","B) 10","C) 14","D) 15"],"respuesta":"C"},
+        {"num":126,"cap":"Cap. 3 — Principios Psicológicos","pregunta":"¿Por qué es importante usar imágenes y aprendizaje visual según los principios psicológicos?","opciones":["A) Porque solo los estudiantes visuales aprenden efectivamente","B) Porque la mayoría de las personas prefieren el aprendizaje visual y aporta mejor retención","C) Porque reduce la necesidad de explicaciones del docente","D) Porque es más fácil de preparar para el profesor"],"respuesta":"B"},
+        {"num":127,"cap":"Cap. 3 — Principios Psicológicos","pregunta":"¿Qué principio psicológico indica que la recompensa funciona mucho mejor que el castigo?","opciones":["A) Tener expectativas positivas","B) Proporcionar comentarios-retroalimentación","C) Asegurarse de que el estudiante esté activo","D) Individualizar el estilo de enseñanza"],"respuesta":"B"},
+        {"num":128,"cap":"Cap. 3 — Principios Psicológicos","pregunta":"¿Por qué es importante tener expectativas positivas según los principios psicológicos?","opciones":["A) Porque los estudiantes no necesitan motivación externa","B) Porque las expectativas positivas son muy motivadoras y el profesor debe creer que sus estudiantes son capaces de grandes cosas","C) Porque reduce la carga de trabajo del docente","D) Porque permite ignorar las diferencias individuales"],"respuesta":"B"},
+        {"num":129,"cap":"Cap. 3 — Enseñanza Efectiva","pregunta":"¿Cuántos principios de la buena enseñanza y el aprendizaje basados en investigación menciona el texto?","opciones":["A) Cinco","B) Seis","C) Siete","D) Ocho"],"respuesta":"C"},
+        {"num":130,"cap":"Cap. 3 — Enseñanza Efectiva","pregunta":"¿Cuál es el factor más importante en la motivación y participación de los estudiantes, según los fundamentos de enseñanza efectiva?","opciones":["A) La cantidad de tareas asignadas","B) El contacto frecuente entre estudiantes y la facultad/centro dentro y fuera de clase","C) La dureza de los exámenes","D) El número de horas de estudio independiente"],"respuesta":"B"},
+        {"num":131,"cap":"Cap. 3 — Enseñanza Efectiva","pregunta":"El principio de 'dar pronta respuesta' implica:","opciones":["A) Responder solo al final del semestre","B) Que los estudiantes necesitan retroalimentación adecuada sobre el rendimiento y oportunidades frecuentes para mejorar","C) Calificar solo exámenes finales","D) Ignorar los errores menores de los estudiantes"],"respuesta":"B"},
+        {"num":132,"cap":"Cap. 3 — Enseñanza Efectiva","pregunta":"¿Qué implica el principio de 'comunicar expectativas altas'?","opciones":["A) Solo exigir a los estudiantes brillantes","B) Esperar más para conseguir más; las altas expectativas son importantes para todos, incluyendo los mal preparados","C) Ignorar las diferencias individuales entre estudiantes","D) Solo aplicar a cursos universitarios de alta exigencia"],"respuesta":"B"},
+        {"num":133,"cap":"Cap. 3 — Motivación","pregunta":"¿De qué término latino proviene la palabra 'motivación' y qué significa?","opciones":["A) Del latín 'motivare' que significa mover hacia adelante","B) Del latín 'motivus' que significa causa del movimiento","C) Del latín 'motio' que significa emoción","D) Del griego 'motivos' que significa interés"],"respuesta":"B"},
+        {"num":134,"cap":"Cap. 3 — Motivación","pregunta":"¿Cuáles son los dos tipos de motivación?","opciones":["A) Positiva y negativa","B) Interna/intrínseca y externa/extrínseca","C) Individual y grupal","D) Cognitiva y emocional"],"respuesta":"B"},
+        {"num":135,"cap":"Cap. 3 — Motivación","pregunta":"¿Cómo se define la motivación intrínseca?","opciones":["A) La motivación impulsada por recompensas externas como dinero o calificaciones","B) La motivación impulsada por un interés o disfrute en la tarea misma, que existe dentro del individuo","C) La motivación basada en la presión del grupo","D) La motivación generada por el miedo al fracaso"],"respuesta":"B"},
+        {"num":136,"cap":"Cap. 3 — Motivación","pregunta":"¿Qué son las motivaciones extrínsecas comunes?","opciones":["A) El interés personal por el tema y el disfrute de la actividad","B) Las recompensas (dinero, calificaciones, premios) y el castigo","C) La curiosidad intelectual y el deseo de aprender","D) La autorrealización y el crecimiento personal"],"respuesta":"B"},
+        {"num":137,"cap":"Cap. 3 — Motivación","pregunta":"¿Qué efecto pueden tener las recompensas extrínsecas sobre la motivación intrínseca?","opciones":["A) Siempre la refuerzan positivamente","B) Llevar a una justificación excesiva y a una reducción posterior de la motivación intrínseca","C) No tienen ningún efecto sobre ella","D) La convierten automáticamente en motivación intrínseca"],"respuesta":"B"},
+        {"num":138,"cap":"Cap. 3 — Motivación","pregunta":"¿Cuántos efectos en el aprendizaje puede tener la motivación en educación según el texto?","opciones":["A) Tres","B) Cuatro","C) Cinco","D) Seis"],"respuesta":"D"},
+        {"num":139,"cap":"Cap. 3 — Teorías Motivación","pregunta":"Desde la visión conductista, ¿cuándo están motivados los individuos?","opciones":["A) Cuando experimentan desequilibrio cognitivo","B) Cuando su comportamiento es reforzado","C) Cuando satisfacen necesidades de autorrealización","D) Cuando observan modelos exitosos"],"respuesta":"B"},
+        {"num":140,"cap":"Cap. 3 — Teorías Motivación","pregunta":"Desde la visión cognitiva, ¿cuándo están motivados los individuos?","opciones":["A) Cuando su comportamiento es reforzado","B) Cuando experimentan desequilibrio cognitivo o deseo de encontrar solución a un problema","C) Cuando reciben recompensas externas","D) Cuando se satisfacen sus necesidades fisiológicas"],"respuesta":"B"},
+        {"num":141,"cap":"Cap. 3 — Teorías Motivación","pregunta":"¿Quién propuso la jerarquía de necesidades humanas en la visión humanista?","opciones":["A) Skinner","B) Bandura","C) Abraham Maslow","D) Piaget"],"respuesta":"C"},
+        {"num":142,"cap":"Cap. 3 — Teorías Motivación","pregunta":"¿Cuál es el orden correcto de las necesidades en la jerarquía de Maslow (de más básica a más compleja)?","opciones":["A) Autorrealización, autoestima, pertenencia, seguridad y fisiológicas","B) Fisiológicas, seguridad/salud, pertenencia/amor, autoestima/reconocimiento y autorrealización","C) Cognitivas, estéticas, de autoestima, de pertenencia y fisiológicas","D) Sociales, emocionales, cognitivas, físicas y espirituales"],"respuesta":"B"},
+        {"num":143,"cap":"Cap. 3 — Teorías Motivación","pregunta":"En la jerarquía de Maslow, ¿qué tipos de necesidades deben satisfacerse antes que las de crecimiento?","opciones":["A) Solo la autorrealización","B) Las necesidades de deficiencia (fisiológicas, seguridad, pertenencia y estima)","C) Solo las necesidades cognitivas","D) Solo las necesidades sociales"],"respuesta":"B"},
+        {"num":144,"cap":"Cap. 3 — Teorías Motivación","pregunta":"¿Qué caracteriza a los estudiantes de bajo rendimiento según la teoría de la atribución?","opciones":["A) Atribuyen el fracaso a la falta de esfuerzo y creen que pueden mejorar","B) Atribuyen el fracaso a la falta de capacidad y asumen que no hay nada que hacer","C) Atribuyen los logros al mérito propio y los fracasos al azar","D) No atribuyen causas específicas a sus resultados"],"respuesta":"B"},
+        {"num":145,"cap":"Cap. 3 — Ambiente en el Aula","pregunta":"Según Jere Brophy, ¿cuándo está la motivación del estudiante en un nivel óptimo?","opciones":["A) Cuando la dificultad es máxima y los estudiantes deben esforzarse al límite","B) Cuando la dificultad es moderada (50% de posibilidades de éxito), los estudiantes tienen habilidades para dominar la tarea y valoran esas habilidades","C) Cuando se usan siempre recompensas externas","D) Cuando hay máxima competencia entre los estudiantes"],"respuesta":"B"},
+        {"num":146,"cap":"Cap. 3 — Modalidades","pregunta":"¿Qué es el Blended Learning (modalidad semipresencial)?","opciones":["A) Aprendizaje exclusivamente en línea","B) Aprendizaje solo presencial en el aula","C) Combinación de las ventajas de la modalidad presencial y a distancia","D) Aprendizaje basado solo en recursos audiovisuales"],"respuesta":"C"},
+        {"num":147,"cap":"Cap. 3 — Modalidades","pregunta":"¿Cuál es la ventaja principal de la modalidad a distancia?","opciones":["A) Permite mayor interacción cara a cara con el docente","B) Mayor flexibilidad general: se puede acceder al contenido en cualquier momento y el alumno trabaja a su ritmo","C) Garantiza mayor constancia de asistencia","D) Facilita la resolución inmediata de dudas en persona"],"respuesta":"B"},
+        {"num":148,"cap":"Cap. 4 — Modelo Lowman","pregunta":"¿Cuántas dimensiones tiene el modelo bidimensional de enseñanza efectiva de Lowman?","opciones":["A) Una","B) Dos","C) Tres","D) Cuatro"],"respuesta":"B"},
+        {"num":149,"cap":"Cap. 4 — Modelo Lowman","pregunta":"¿Qué incluye la primera dimensión del modelo de Lowman (entusiasmo intelectual)?","opciones":["A) Solo la relación del profesor con los estudiantes","B) Contenido y desempeño: organización, claridad de presentación y características de rendimiento (energía, entusiasmo, lenguaje claro)","C) La evaluación y calificación de los estudiantes","D) La gestión del tiempo en el aula"],"respuesta":"B"},
+        {"num":150,"cap":"Cap. 4 — Modelo Lowman","pregunta":"¿Qué es la segunda dimensión del modelo de Lowman?","opciones":["A) El dominio de contenidos científicos","B) La relación interpersonal: la obligación del maestro hacia los estudiantes, mostrando interés en ellos como individuos","C) La capacidad de evaluación sumativa","D) La planificación curricular del curso"],"respuesta":"B"},
+        {"num":151,"cap":"Cap. 4 — Modelo Lowman","pregunta":"En el modelo de Lowman, ¿cómo se denomina al profesor de la celda 9 (alto en entusiasmo intelectual y alto en relación interpersonal)?","opciones":["A) Autoridad intelectual","B) Maestro conferencista","C) Maestro completo","D) Maestro facilitador"],"respuesta":"C"},
+        {"num":152,"cap":"Cap. 4 — Modelo Lowman","pregunta":"¿Qué afirma el sistema de numeración del modelo Lowman sobre cómo mejorar la enseñanza?","opciones":["A) Mejorando primero la relación interpersonal se consigue más que mejorando el entusiasmo","B) Los profesores mejoran mucho más rápidamente aumentando su entusiasmo intelectual que desarrollando mayor relación interpersonal","C) Ambas dimensiones son igualmente importantes y deben mejorarse simultáneamente","D) La evaluación es más importante que ambas dimensiones"],"respuesta":"B"},
+        {"num":153,"cap":"Cap. 4 — Modelo Marcelo","pregunta":"¿Cuántos modelos de desarrollo profesional distingue Marcelo?","opciones":["A) Tres","B) Cuatro","C) Cinco","D) Seis"],"respuesta":"C"},
+        {"num":154,"cap":"Cap. 4 — Modelo Marcelo","pregunta":"¿Cuáles son los cinco modelos de desarrollo profesional según Marcelo?","opciones":["A) Estancado, paseante, desencaminado, dinámico y generativo","B) Autónomo, basado en la reflexión, mediante el desarrollo curricular, a través de los cursos de formación y desde la investigación","C) Conductista, cognitivo, constructivista, humanista y social","D) Técnico-práctico, tecnológico-científico, acumulativo, generativo y mixto"],"respuesta":"B"},
+        {"num":155,"cap":"Cap. 4 — Modelo Marcelo","pregunta":"¿Cómo se desarrolla el Desarrollo Profesional Autónomo?","opciones":["A) Mediante cursos externos dictados por especialistas","B) A partir de situaciones concretas ligadas a la realidad del aula, seminarios permanentes, reflexión e intercambio de experiencias","C) Solo a través de la investigación formal universitaria","D) Mediante evaluaciones externas de desempeño docente"],"respuesta":"B"},
+        {"num":156,"cap":"Cap. 4 — Modelo Marcelo","pregunta":"¿Cómo concibe el desarrollo profesional basado en la reflexión al profesor?","opciones":["A) Como un transmisor de conocimientos establecidos","B) Como un profesional dinámico y activo que reajusta continuamente su conocimiento reflexionando sobre su práctica","C) Como un ejecutor de programas ministeriales","D) Como un evaluador de rendimiento académico"],"respuesta":"B"},
+        {"num":157,"cap":"Cap. 4 — Modelo Marcelo","pregunta":"¿Por qué el desarrollo profesional a través de los cursos de formación es el más utilizado pero menos valorado?","opciones":["A) Porque es muy costoso económicamente","B) Porque se ha creado una obsesión por los certificados más que por el perfeccionamiento real y hay desunión entre teoría y práctica","C) Porque solo se aplica en educación infantil","D) Porque requiere demasiado tiempo del docente"],"respuesta":"B"},
+        {"num":158,"cap":"Cap. 4 — Modelo Marcelo","pregunta":"¿Cuál es la relación entre investigar y enseñar según el modelo de desarrollo desde la investigación?","opciones":["A) Son actividades completamente separadas e incompatibles","B) Son dos actividades altamente relacionadas que encuentran su área de intersección en la reflexión sobre los problemas en el aula","C) La investigación solo corresponde a los académicos universitarios","D) La investigación es secundaria a la enseñanza presencial"],"respuesta":"B"},
+        {"num":159,"cap":"Cap. 4 — Modelo Imbernón","pregunta":"¿Cuántos modelos de desarrollo profesional destaca Imbernón?","opciones":["A) Tres","B) Cuatro","C) Cinco","D) Seis"],"respuesta":"C"},
+        {"num":160,"cap":"Cap. 4 — Modelo Imbernón","pregunta":"¿Cuáles son los cinco modelos de formación según Imbernón?","opciones":["A) Autónomo, reflexivo, curricular, cursos e investigación","B) Formación orientada individualmente, observación/evaluación, desarrollo y mejora, entrenamiento o institucional e investigación/indagativo","C) Técnico-práctico, tecnológico-científico, colaborativo, reflexivo y autónomo","D) Convergente, divergente, asimilador, acomodador y mixto"],"respuesta":"B"},
+        {"num":161,"cap":"Integrador — Comparaciones","pregunta":"¿En qué se diferencia el constructivismo del conductismo?","opciones":["A) El conductismo pone énfasis en la construcción activa de ideas; el constructivismo en el estímulo-respuesta","B) El constructivismo ve el aprendizaje como un proceso en que el aprendiz construye activamente nuevas ideas; el conductismo se centra en aspectos objetivamente observables del aprendizaje","C) No hay diferencia entre ambos","D) El conductismo es más moderno que el constructivismo"],"respuesta":"B"},
+        {"num":162,"cap":"Integrador — Comparaciones","pregunta":"¿Cuál es la diferencia entre el ABP y el método de caso?","opciones":["A) No hay diferencia significativa entre ambos","B) El ABP usa un problema como punto de partida para adquirir conocimientos; el método de caso analiza en profundidad un hecho real para comprenderlo, interpretarlo y reflexionar","C) El método de caso es más reciente que el ABP","D) El ABP solo se usa en medicina; el método de caso solo en derecho"],"respuesta":"B"},
+        {"num":163,"cap":"Integrador — Comparaciones","pregunta":"¿Qué tienen en común el ABP, el método de proyectos y el método de caso?","opciones":["A) Son métodos centrados exclusivamente en el docente","B) Son métodos centrados en el estudiante que promueven el pensamiento crítico, la resolución de problemas y el aprendizaje significativo","C) Todos son variantes de la lección magistral","D) Solo se usan en educación superior"],"respuesta":"B"},
+        {"num":164,"cap":"Integrador — Comparaciones","pregunta":"¿Cómo se relaciona el aprendizaje cooperativo con el constructivismo?","opciones":["A) No tienen ninguna relación","B) El aprendizaje cooperativo se cimienta en la teoría constructivista, otorgando un papel fundamental a los alumnos como actores principales de su aprendizaje","C) El aprendizaje cooperativo se basa en el conductismo de Skinner","D) El aprendizaje cooperativo rechaza los principios del constructivismo"],"respuesta":"B"},
+        {"num":165,"cap":"Integrador — Aplicación","pregunta":"Un profesor desea que sus alumnos aprendan mediante la imitación de conductas apropiadas. ¿Qué teoría del aprendizaje está aplicando?","opciones":["A) Condicionamiento clásico (Pavlov)","B) Condicionamiento operante (Skinner)","C) Aprendizaje social (Bandura)","D) Aprendizaje perspicaz (Kohler)"],"respuesta":"C"},
+        {"num":166,"cap":"Integrador — Aplicación","pregunta":"Si un docente premia a los estudiantes cada vez que responden correctamente, ¿qué tipo de condicionamiento está aplicando?","opciones":["A) Condicionamiento clásico","B) Aprendizaje por ensayo y error","C) Condicionamiento operante","D) Aprendizaje perspicaz"],"respuesta":"C"},
+        {"num":167,"cap":"Integrador — Aplicación","pregunta":"Un estudiante que prefiere aprender con diagramas y cuadros sinópticos es principalmente:","opciones":["A) Auditivo/verbal","B) Kinestésico","C) Visual","D) Secuencial"],"respuesta":"C"},
+        {"num":168,"cap":"Integrador — Aplicación","pregunta":"Un estudiante que sigue pasos lógicos y lineales en la búsqueda de soluciones es principalmente:","opciones":["A) Global","B) Secuencial","C) Intuitivo","D) Activo"],"respuesta":"B"},
+        {"num":169,"cap":"Integrador — Aplicación","pregunta":"¿Qué estilo de aprendizaje de Kolb predomina en una persona que trabaja en ingeniería y prefiere la aplicación práctica de ideas?","opciones":["A) Divergente","B) Asimilador","C) Acomodador","D) Convergente"],"respuesta":"D"},
+        {"num":170,"cap":"Integrador — Aplicación","pregunta":"Un centro educativo que trabaja colaborativamente, tiene metas claras y realiza autoevaluación sistemática se clasifica como:","opciones":["A) Estancado","B) Paseante","C) Desencaminado","D) Dinámico"],"respuesta":"D"},
+        {"num":171,"cap":"Integrador — Aplicación","pregunta":"¿Qué método de enseñanza es más apropiado para presentar rápidamente una gran cantidad de información a un grupo numeroso?","opciones":["A) Método de proyectos","B) Aprendizaje Basado en Problemas","C) Lección magistral/conferencia","D) Técnica Jigsaw"],"respuesta":"C"},
+        {"num":172,"cap":"Integrador — Aplicación","pregunta":"Si se quiere que los estudiantes desarrollen habilidades de resolución de problemas en situaciones reales, ¿qué método es más adecuado?","opciones":["A) Lección magistral","B) Aprendizaje programado","C) Aprendizaje Basado en Problemas (ABP)","D) Aprendizaje por memorización"],"respuesta":"C"},
+        {"num":173,"cap":"Integrador — Aplicación","pregunta":"¿Qué técnica de enseñanza se recomienda para dividir el contenido de clase y que cada alumno se convierta en experto en una parte?","opciones":["A) Lluvia de ideas","B) Jigsaw (puzle)","C) Lección magistral","D) Foros de discusión"],"respuesta":"B"},
+        {"num":174,"cap":"Integrador — Motivación","pregunta":"Un estudiante estudia medicina porque le apasiona ayudar a las personas, sin importar las calificaciones. ¿Qué tipo de motivación tiene?","opciones":["A) Motivación extrínseca","B) Motivación intrínseca","C) Motivación por condicionamiento","D) Motivación por competencia"],"respuesta":"B"},
+        {"num":175,"cap":"Integrador — Motivación","pregunta":"Un estudiante estudia solo para obtener buenas calificaciones y evitar el regaño de sus padres. ¿Qué tipo de motivación tiene?","opciones":["A) Motivación intrínseca","B) Motivación autorrealización","C) Motivación extrínseca","D) Motivación generativa"],"respuesta":"C"},
+        {"num":176,"cap":"Integrador — Análisis Crítico","pregunta":"¿Cuál es el principio psicológico de enseñanza que indica que separar la enseñanza de la evaluación permite al maestro convertirse en un entrenador y aliado?","opciones":["A) Tener expectativas positivas","B) Proporcionar retroalimentación","C) Separar la enseñanza de la evaluación si es posible","D) Asegurarse de que el estudiante esté activo"],"respuesta":"C"},
+        {"num":177,"cap":"Integrador — Análisis Crítico","pregunta":"¿Qué fenómeno grupal ocurre cuando hay 'aprovechados' que dejan a otros miembros del grupo hacer todo el trabajo?","opciones":["A) Efecto Panoli","B) Efecto Gandul","C) Efecto de certidumbre","D) Los aprovechados (freeriders)"],"respuesta":"D"},
+        {"num":178,"cap":"Integrador — Análisis Crítico","pregunta":"El 'Efecto Panoli' en el aprendizaje cooperativo se produce cuando:","opciones":["A) Algunos estudiantes solo hacen lo que les gusta","B) Los que trabajan se frustran y pierden la motivación al ver que otros no contribuyen","C) Los estudiantes muy motivados aprenden mucho y dejan a otros atrás","D) Los estudiantes se reparten la tarea para no hacerla completa"],"respuesta":"B"},
+        {"num":179,"cap":"Integrador — Análisis Crítico","pregunta":"¿Qué capacidades desarrolla principalmente el ABP según el texto?","opciones":["A) Memorización, repetición y examen","B) Trabajo en equipo, gestión de proyectos, pensamiento crítico, resolución de problemas y aprendizaje auto-dirigido","C) Escucha pasiva y toma de apuntes","D) Competición individual y rendimiento personal"],"respuesta":"B"},
+        {"num":180,"cap":"Integrador — Análisis Crítico","pregunta":"¿Qué características debe tener un proyecto para ser exitoso según el método de proyectos?","opciones":["A) Ser simple, sin relevancia para el mundo real y decidido exclusivamente por el docente","B) Ser interdisciplinar, centrado en el alumno con objetivos a largo plazo, motivacional, desarrollar pensamiento crítico y creativo","C) Ser memorístico y basado en contenidos desconectados de la realidad","D) Ser individual y evaluado solo con prueba escrita"],"respuesta":"B"},
+        {"num":181,"cap":"Autoevaluación Cap. 1","pregunta":"En la autoevaluación del capítulo 1, ¿cuál es la respuesta correcta sobre qué es el aprendizaje?","opciones":["A) Un momento puntual en la práctica pedagógica esencial","B) Un cambio de comportamiento relativamente permanente que se produce como resultado de la experiencia o la práctica","C) Una fuerte motivación y condición previa para la reflexión genética","D) La transmisión unidireccional de información"],"respuesta":"B"},
+        {"num":182,"cap":"Autoevaluación Cap. 1","pregunta":"Según la autoevaluación, ¿cuáles son los dominios del aprendizaje?","opciones":["A) Conductismo, teorías cognitivas y constructivismo","B) La retroalimentación, la motivación y la práctica","C) Cognitivo, afectivo y psicomotor","D) Visual, auditivo y kinestésico"],"respuesta":"C"},
+        {"num":183,"cap":"Autoevaluación Cap. 1","pregunta":"¿Cuál es la definición correcta de estilo de aprendizaje en la autoevaluación del capítulo 1?","opciones":["A) El concepto de que el conocimiento aprendido se entiende en la medida que se relaciona con otros conocimientos","B) Son los rasgos cognitivos, afectivos y fisiológicos que sirven como indicadores relativamente estables de cómo los alumnos perciben interacciones y responden a sus ambientes de aprendizaje","C) Son las interacciones biológicas y genéticas del alumno","D) La capacidad de memorizar información de manera eficiente"],"respuesta":"B"},
+        {"num":184,"cap":"Autoevaluación Cap. 2","pregunta":"Según la autoevaluación del capítulo 2, ¿cómo es el aprendizaje organizativo tecnológico-científico?","opciones":["A) Es el resultado de la consecución de habilidades","B) No supera el ámbito del hacer","C) Se basa en la explicación de la realidad de las organizaciones para transformarla","D) Es suficiente para planteamientos creativos sin apoyo adicional"],"respuesta":"C"},
+        {"num":185,"cap":"Autoevaluación Cap. 2","pregunta":"Según la autoevaluación del capítulo 2, ¿cómo se concibe la escuela?","opciones":["A) Basada en la autoridad y dependencia organizativa","B) Centrada en el aprendizaje memorístico","C) Con cultura propia y clima particular","D) Como una estructura jerárquica rígida"],"respuesta":"C"},
+        {"num":186,"cap":"Autoevaluación Cap. 3","pregunta":"Según la autoevaluación del capítulo 3, ¿en qué consiste proceder de lo conocido a lo desconocido?","opciones":["A) Que el niño sea capaz de abstraer ideas mediante objetos concretos","B) Afianzar a los alumnos lo que ya saben para que estén listos para aprender el nuevo conocimiento","C) Separar una cosa en sus elementos","D) Presentar primero lo más complejo para despertar la curiosidad"],"respuesta":"B"},
+        {"num":187,"cap":"Autoevaluación Cap. 3","pregunta":"Según la autoevaluación del capítulo 3, ¿cuáles son algunos fundamentos de la enseñanza efectiva?","opciones":["A) Presentar hechos particulares después de los principios generales","B) Evitar jerarquía estructurada y tener expectativas positivas","C) Fomentar el aprendizaje activo, la cooperación, enfatizar el tiempo en la tarea y respetar los diversos talentos y formas de aprender","D) No separar la enseñanza de la evaluación"],"respuesta":"C"},
+        {"num":188,"cap":"Autoevaluación Cap. 3","pregunta":"Según la autoevaluación, los estudiantes intrínsecamente motivados aportan sus resultados bajo:","opciones":["A) Presión de recompensas externas como calificaciones y premios","B) Su propio control y autonomía, interesados en dominar el tema","C) Incentivos externos y la motivación de los compañeros","D) La supervisión constante del docente"],"respuesta":"B"},
+        {"num":189,"cap":"Autoevaluación Cap. 3","pregunta":"Según la autoevaluación, ¿qué modalidad permite mayor flexibilidad general y que el alumno trabaje a su ritmo?","opciones":["A) Presencial","B) Semipresencial","C) A distancia","D) Blended learning"],"respuesta":"C"},
+        {"num":190,"cap":"Integrador — Conceptos Clave","pregunta":"¿Qué es la 'hipótesis de acoplamiento' en el contexto de los estilos de aprendizaje?","opciones":["A) La teoría de que todos los estudiantes aprenden de la misma manera","B) La idea de que los docentes deben evaluar los estilos de aprendizaje de sus estudiantes y adaptar los métodos para que se adapten mejor a cada estilo","C) La hipótesis de que el conductismo y el constructivismo son equivalentes","D) La teoría de que los estilos de aprendizaje son innatos e inamovibles"],"respuesta":"B"},
+        {"num":191,"cap":"Integrador — Conceptos Clave","pregunta":"¿Qué implica que un solo método no puede satisfacer todas nuestras metas ni acomodar todos los estilos de aprendizaje?","opciones":["A) Que los docentes deben usar siempre la lección magistral como método principal","B) Que los docentes necesitan una 'caja de herramientas' de métodos, no simplemente una sola herramienta","C) Que no es posible enseñar efectivamente a grupos heterogéneos","D) Que la evaluación debe ser siempre individual y escrita"],"respuesta":"B"},
+        {"num":192,"cap":"Integrador — Conceptos Clave","pregunta":"¿Qué es el aprendizaje integrado?","opciones":["A) Aprendizaje que ocurre solo dentro de una materia específica","B) Una respuesta a la diversidad entre materias y contenido, métodos y estudiantes","C) Aprendizaje que incluye solo diversidad cultural","D) Un tipo de aprendizaje memorístico que integra todas las materias"],"respuesta":"B"},
+        {"num":193,"cap":"Integrador — Conceptos Clave","pregunta":"¿Qué tipo de aprendizaje organizativo es más adecuado para los centros dinámicos?","opciones":["A) El técnico-práctico exclusivamente","B) El acumulativo sin componentes generativos","C) El tecnológico-científico/generativo, que busca nuevos modelos mentales y transforma la realidad","D) El memorístico y rutinario"],"respuesta":"C"},
+        {"num":194,"cap":"Integrador — Conceptos Clave","pregunta":"¿Qué aspecto hace del método del caso un enfoque efectivo para la evaluación auténtica?","opciones":["A) Se basa exclusivamente en memorización de conceptos","B) Conecta con la realidad al experimentar aprendizaje y evaluación centrada en hechos reales, con motivación intrínseca","C) Es la evaluación más rápida y eficiente","D) No requiere participación activa del estudiante"],"respuesta":"B"},
+        {"num":195,"cap":"Integrador — Conceptos Clave","pregunta":"Según el texto, ¿cuál es el criterio fundamental en la selección de un método de enseñanza?","opciones":["A) El costo económico del método","B) La facilidad de aplicación para el docente","C) La aptitud para el objetivo de aprendizaje","D) El tamaño del grupo de estudiantes"],"respuesta":"C"},
+        {"num":196,"cap":"Integrador — Síntesis","pregunta":"¿Cuál de los siguientes métodos favorece TODOS los estilos de aprendizaje de Kolb (activo, reflexivo, teórico y pragmático)?","opciones":["A) Solo la lección magistral","B) El método de proyectos y el juego de roles","C) Solo el aprendizaje programado","D) Solo los foros de discusión"],"respuesta":"B"},
+        {"num":197,"cap":"Integrador — Síntesis","pregunta":"¿Qué tienen en común los modelos de desarrollo profesional de Marcelo e Imbernón?","opciones":["A) Ambos rechazan la reflexión como herramienta de crecimiento","B) Ambos enfatizan que el docente debe ser un practicante reflexivo que aprende desde su propia práctica y contexto","C) Ambos se basan exclusivamente en cursos de formación externos","D) Ambos consideran la investigación como irrelevante para el docente"],"respuesta":"B"},
+        {"num":198,"cap":"Integrador — Síntesis","pregunta":"¿Por qué el texto destaca que 'ningún método de enseñanza alcanzará efectivamente a todos los estudiantes'?","opciones":["A) Porque los métodos modernos son menos efectivos que los tradicionales","B) Porque cada estudiante aprende de manera diferente, tiene distintos estilos de aprendizaje y es necesario diversificar los enfoques pedagógicos","C) Porque los docentes no están suficientemente formados","D) Porque el aprendizaje depende únicamente de factores genéticos"],"respuesta":"B"},
+        {"num":199,"cap":"Integrador — Síntesis","pregunta":"¿Qué relación existe entre los principios de enseñanza del capítulo 3 y los estilos de aprendizaje del capítulo 1?","opciones":["A) No tienen ninguna relación","B) Los principios de enseñanza deben adaptarse a los diferentes estilos de aprendizaje para lograr una enseñanza efectiva e individualizada","C) Los estilos de aprendizaje niegan la relevancia de los principios de enseñanza","D) Los principios de enseñanza son solo aplicables a la lección magistral"],"respuesta":"B"},
+        {"num":200,"cap":"Integrador — Síntesis","pregunta":"¿Cuál es la idea central que articula todos los capítulos del libro 'Estilos de Aprendizaje y Métodos de Enseñanza'?","opciones":["A) La memorización es el método más efectivo para todos los estudiantes","B) La competencia académica es el único indicador del éxito educativo","C) Conocer los estilos de aprendizaje de los estudiantes y adaptar los métodos de enseñanza a ellos permite lograr aprendizajes más efectivos, activos y significativos","D) La lección magistral es el método universal de enseñanza más efectivo"],"respuesta":"C"}
+    ];
+
+    // ============ LÓGICA DEL SIMULACRO ============
+    let currentIndex = 0;
+    let respuestasUsuario = []; // Guarda la opción seleccionada (letra) para cada pregunta, o null
+    let aciertos = 0;
+    let fallos = 0;
+    let examinado = false; // true cuando se ha pulsado "comprobar" en la pregunta actual
+
+    const total = preguntas.length;
+    document.getElementById('totalPreguntas').textContent = total;
+
+    function renderPregunta() {
+        const p = preguntas[currentIndex];
+        document.getElementById('questionCap').textContent = p.cap;
+        document.getElementById('questionText').textContent = `${p.num}. ${p.pregunta}`;
+        document.getElementById('currentIndexDisplay').textContent = currentIndex + 1;
+
+        const container = document.getElementById('optionsContainer');
+        container.innerHTML = '';
+        const letras = ['A', 'B', 'C', 'D'];
+        p.opciones.forEach((texto, idx) => {
+            const div = document.createElement('div');
+            div.className = 'option';
+            div.dataset.index = idx;
+            div.dataset.letra = letras[idx];
+            div.innerHTML = `<span class="letter">${letras[idx]}</span><span>${texto}</span>`;
+            div.addEventListener('click', () => seleccionarOpcion(idx));
+            container.appendChild(div);
+        });
+
+        // Restaurar selección anterior si existe
+        const seleccion = respuestasUsuario[currentIndex];
+        if (seleccion) {
+            const opciones = container.querySelectorAll('.option');
+            opciones.forEach(el => {
+                if (el.dataset.letra === seleccion) {
+                    el.classList.add('selected');
+                }
+            });
+        }
+
+        // Ocultar feedback y habilitar opciones si no se ha comprobado aún
+        const feedback = document.getElementById('feedback');
+        feedback.className = 'feedback';
+        feedback.style.display = 'none';
+        examinado = false;
+
+        // Habilitar todas las opciones (quitar disabled)
+        document.querySelectorAll('.option').forEach(el => el.classList.remove('disabled', 'correct', 'wrong'));
+
+        // Actualizar botón comprobar
+        document.getElementById('checkBtn').disabled = false;
+        document.getElementById('checkBtn').textContent = '✔ Comprobar';
+
+        // Actualizar progreso
+        document.getElementById('progressFill').style.width = ((currentIndex + 1) / total * 100) + '%';
+
+        // Actualizar estadísticas
+        actualizarEstadisticas();
+
+        // Scroll suave al inicio de la pregunta
+        document.getElementById('questionArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function seleccionarOpcion(idx) {
+        if (examinado) return; // no permitir cambiar si ya se comprobó
+
+        const container = document.getElementById('optionsContainer');
+        const opciones = container.querySelectorAll('.option');
+        // Quitar selección anterior
+        opciones.forEach(el => el.classList.remove('selected'));
+        // Marcar la seleccionada
+        opciones[idx].classList.add('selected');
+        const letra = opciones[idx].dataset.letra;
+        respuestasUsuario[currentIndex] = letra;
+
+        // Ocultar feedback si estaba visible
+        const feedback = document.getElementById('feedback');
+        feedback.className = 'feedback';
+        feedback.style.display = 'none';
+    }
+
+    function comprobarRespuesta() {
+        if (examinado) return;
+
+        const seleccion = respuestasUsuario[currentIndex];
+        if (!seleccion) {
+            alert('Por favor, selecciona una opción antes de comprobar.');
+            return;
+        }
+
+        const p = preguntas[currentIndex];
+        const correcta = p.respuesta;
+        const esAcierto = (seleccion === correcta);
+
+        // Marcar opciones
+        const container = document.getElementById('optionsContainer');
+        const opciones = container.querySelectorAll('.option');
+        opciones.forEach(el => {
+            el.classList.add('disabled');
+            const letra = el.dataset.letra;
+            if (letra === correcta) el.classList.add('correct');
+            if (letra === seleccion && !esAcierto) el.classList.add('wrong');
+        });
+
+        // Mostrar feedback
+        const feedback = document.getElementById('feedback');
+        feedback.style.display = 'block';
+        if (esAcierto) {
+            feedback.className = 'feedback acierto';
+            feedback.innerHTML = '✅ ¡Correcto!';
+            aciertos++;
+        } else {
+            feedback.className = 'feedback fallo';
+            feedback.innerHTML = `❌ Incorrecto. La respuesta correcta es: <strong>${correcta}</strong>`;
+            fallos++;
+        }
+
+        examinado = true;
+        document.getElementById('checkBtn').disabled = true;
+        document.getElementById('checkBtn').textContent = '✔ Ya comprobado';
+
+        actualizarEstadisticas();
+
+        // Si es la última pregunta, mostrar resumen
+        if (currentIndex === total - 1) {
+            setTimeout(mostrarResultados, 600);
+        }
+    }
+
+    function cambiarPregunta(delta) {
+        const nuevo = currentIndex + delta;
+        if (nuevo < 0 || nuevo >= total) return;
+        // Si la pregunta actual no se ha comprobado, no permitir avanzar (opcional: se puede forzar)
+        // Podemos permitir avanzar siempre, pero si no se comprobó, no contabilizar.
+        currentIndex = nuevo;
+        renderPregunta();
+    }
+
+    function actualizarEstadisticas() {
+        document.getElementById('aciertosCount').textContent = aciertos;
+        document.getElementById('fallosCount').textContent = fallos;
+        const totalResp = aciertos + fallos;
+        const porcentaje = totalResp > 0 ? Math.round((aciertos / totalResp) * 100) : 0;
+        document.getElementById('porcentajeAcierto').textContent = porcentaje + '%';
+    }
+
+    function mostrarResultados() {
+        document.getElementById('questionArea').style.display = 'none';
+        document.getElementById('navButtons').style.display = 'none';
+        document.getElementById('resultSummary').style.display = 'block';
+        document.getElementById('finalAciertos').textContent = aciertos;
+        document.getElementById('finalFallos').textContent = fallos;
+        const totalResp = aciertos + fallos;
+        const porcentaje = totalResp > 0 ? Math.round((aciertos / totalResp) * 100) : 0;
+        document.getElementById('finalPorcentaje').textContent = porcentaje + '%';
+        document.getElementById('progressFill').style.width = '100%';
+    }
+
+    function reiniciarExamen() {
+        currentIndex = 0;
+        respuestasUsuario = new Array(total).fill(null);
+        aciertos = 0;
+        fallos = 0;
+        examinado = false;
+
+        document.getElementById('questionArea').style.display = 'block';
+        document.getElementById('navButtons').style.display = 'flex';
+        document.getElementById('resultSummary').style.display = 'none';
+
+        renderPregunta();
+    }
+
+    // Inicializar
+    respuestasUsuario = new Array(total).fill(null);
+    renderPregunta();
+
+    // Eventos de teclado (flechas)
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' && currentIndex > 0) cambiarPregunta(-1);
+        if (e.key === 'ArrowRight' && currentIndex < total - 1) cambiarPregunta(1);
+        if (e.key === 'Enter') comprobarRespuesta();
+    });
+</script>
+</body>
+</html>
